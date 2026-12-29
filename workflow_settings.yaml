@@ -1,0 +1,4 @@
+defaultProject: crafty-chiller-504711-m7
+defaultDataset: dataform
+defaultAssertionDataset: dataform_assertions
+dataformCoreVersion: 3.1.7

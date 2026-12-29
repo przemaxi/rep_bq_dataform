@@ -1,0 +1,25 @@
+config {
+  type: "table",
+  schema: "zone_gold_marts", // Dataform utworzy dataset automatycznie, jeśli nie istnieje (wymaga uprawnień)
+  name: "mart_daily_sales",
+  description: "Dzienne podsumowanie sprzedaży dla warstwy raportowej BI",
+  tags: ["gold", "daily"],
+  bigquery: {
+    partitionBy: "transaction_ts"
+  }
+}
+
+SELECT
+  transaction_ts,
+  status,
+  COUNT(order_id) AS total_orders,
+  COUNT(DISTINCT customer_id) AS unique_customers,
+  SUM(gmv_amount) AS total_revenue_net,
+  ROUND(AVG(gmv_amount), 2) AS avg_order_value
+FROM
+  ${ref("fact_transactions")}
+WHERE
+  status IN ('COMPLETED', 'SHIPPED')
+GROUP BY
+  transaction_ts,
+  status

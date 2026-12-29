@@ -1,0 +1,7 @@
+config {
+  type: "declaration",
+  database: "crafty-chiller-504711-m7",      // opcjonalne, jeśli to ten sam projekt
+  schema: "zone_silver_curated",     // docelowo lepiej wydzielić zone_bronze_raw
+  name: "ext_raw_orders",
+  description: "Surowe zamówienia (tabela zewnętrzna/source) w BigQuery"
+}
